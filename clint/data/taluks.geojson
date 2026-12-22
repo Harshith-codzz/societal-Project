@@ -1,0 +1,61 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "key": "sorab", "name": "Sorab" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[74.85, 14.25], [75.20, 14.25], [75.20, 14.62], [74.85, 14.62], [74.85, 14.25]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "key": "shikaripura", "name": "Shikaripura" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[75.20, 14.12], [75.55, 14.12], [75.55, 14.52], [75.20, 14.52], [75.20, 14.12]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "key": "sagara", "name": "Sagara" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[74.75, 13.98], [75.20, 13.98], [75.20, 14.25], [74.75, 14.25], [74.75, 13.98]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "key": "hosanagara", "name": "Hosanagara" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[74.85, 13.75], [75.35, 13.75], [75.35, 14.05], [74.85, 14.05], [74.85, 13.75]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "key": "thirthahalli", "name": "Thirthahalli" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[74.95, 13.45], [75.40, 13.45], [75.40, 13.78], [74.95, 13.78], [74.95, 13.45]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "key": "shivamogga", "name": "Shivamogga" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[75.35, 13.75], [75.64, 13.75], [75.64, 14.15], [75.35, 14.15], [75.35, 13.75]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "key": "bhadravathi", "name": "Bhadravathi" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[75.64, 13.70], [75.88, 13.70], [75.88, 14.08], [75.64, 14.08], [75.64, 13.70]]]
+      }
+    }
+  ]
+}

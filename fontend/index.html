@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gram Panchayat Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <img class="logo-gov" src="img/india-ministry.png" alt="Ministry of Panchayati Raj, Government of India">
+    <div class="sep"></div>
+    <img class="logo-ka" src="img/karnataka-rdpr.png" alt="Rural Development and Panchayat Raj Department, Government of Karnataka">
+    <div class="sep"></div>
+    <div class="brand">
+      <img class="mark" src="img/sashakt-panchayat.png" alt="Sashakt Panchayat Satat Vikas">
+      <div>
+        <h1 data-i18n="app.brandTitle">Gram Panchayat</h1>
+        <p data-i18n="app.brandTagline">Digital Governance for a Developed Village</p>
+      </div>
+    </div>
+    <div class="right">
+      <img class="lg" src="img/digital-india.png" alt="Digital India, Power To Empower">
+      <div class="sep"></div>
+      <img class="lg" src="img/swachh-bharat.png" alt="Swachh Bharat">
+      <div class="lang-wrap">
+        <button type="button" class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">English ⌄</button>
+        <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Languages">
+          <li><button type="button" role="option" data-lang="en" aria-selected="true">English</button></li>
+          <li><button type="button" role="option" data-lang="kn" aria-selected="false">ಕನ್ನಡ</button></li>
+          <li><button type="button" role="option" data-lang="hi" aria-selected="false">हिन्दी</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a class="on" href="index.html" data-i18n="nav.home">🏠 Home</a>
+    <a href="report.html" data-i18n="nav.report">⚠️ Report a Problem</a>
+    <a href="track.html" data-i18n="nav.track">🔍 Track Ticket</a>
+    <a href="news.html" data-i18n="nav.news">📰 News &amp; Discovery</a>
+    <a href="stories.html" data-i18n="nav.stories">🏆 Success Stories</a>
+    <a href="map.html" data-i18n="nav.map">📍 Map</a>
+    <a class="login" href="login.html" data-i18n="nav.login">👤 Login ⌄</a>
+  </nav>
+
+  <!-- A1: Success Stories & Achievements scrolling ticker -->
+  <section class="ticker" aria-label="Success Stories and Achievements ticker">
+    <a href="stories.html" class="ticker-label" data-i18n="ticker.label">🏆 Success Stories &amp; Achievements</a>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        <!-- Set 1 -->
+        <a class="ticker-item" href="stories.html">
+          <span class="ticker-avatar i-woman" aria-hidden="true"></span>
+          <b data-i18n="ticker.item1.title">Solar-Powered Drip Irrigation Doubles Farm Yield</b>
+          <span class="ticker-meta">Manjunath Gowda · Gajanur</span>
+          <span class="ticker-badge badge-story" data-i18n="stories.typeStory">Story</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html">
+          <span class="ticker-avatar i-tap" aria-hidden="true"></span>
+          <b data-i18n="ticker.item2.title">100% Household Tap Water Coverage Achieved</b>
+          <span class="ticker-meta">Gajanur GP Team · Gajanur</span>
+          <span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html">
+          <span class="ticker-avatar i-woman" aria-hidden="true"></span>
+          <b data-i18n="ticker.item3.title">Women SHG Launches Millet Processing Unit</b>
+          <span class="ticker-meta">Lakshmi SHG · Holehonnur</span>
+          <span class="ticker-badge badge-story" data-i18n="stories.typeStory">Story</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html">
+          <span class="ticker-avatar i-tree" aria-hidden="true"></span>
+          <b data-i18n="ticker.item4.title">Zero-Waste School Campus Model</b>
+          <span class="ticker-meta">GHS Agumbe · Agumbe</span>
+          <span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html">
+          <span class="ticker-avatar i-road" aria-hidden="true"></span>
+          <b data-i18n="ticker.item5.title">Youth Restore Village Check Dam Before Summer</b>
+          <span class="ticker-meta">Sagara Youth Collective · Anandapuram</span>
+          <span class="ticker-badge badge-story" data-i18n="stories.typeStory">Story</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html">
+          <span class="ticker-avatar i-bldg" aria-hidden="true"></span>
+          <b data-i18n="ticker.item6.title">Digital Library Reaches 1,200 Rural Students</b>
+          <span class="ticker-meta">Shiralakoppa GP · Shiralakoppa</span>
+          <span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html">
+          <span class="ticker-avatar i-tap" aria-hidden="true"></span>
+          <b data-i18n="ticker.item7.title">Solar Streetlights Brighten 8 Ward Roads</b>
+          <span class="ticker-meta">Anavatti Ward Committee · Anavatti</span>
+          <span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <!-- Set 2 (duplicate for seamless infinite loop) -->
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1">
+          <span class="ticker-avatar i-woman"></span>
+          <b>Solar-Powered Drip Irrigation Doubles Farm Yield</b>
+          <span class="ticker-meta">Manjunath Gowda · Gajanur</span>
+          <span class="ticker-badge badge-story">Story</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1">
+          <span class="ticker-avatar i-tap"></span>
+          <b>100% Household Tap Water Coverage Achieved</b>
+          <span class="ticker-meta">Gajanur GP Team · Gajanur</span>
+          <span class="ticker-badge badge-achievement">Achievement</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1">
+          <span class="ticker-avatar i-woman"></span>
+          <b>Women SHG Launches Millet Processing Unit</b>
+          <span class="ticker-meta">Lakshmi SHG · Holehonnur</span>
+          <span class="ticker-badge badge-story">Story</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1">
+          <span class="ticker-avatar i-tree"></span>
+          <b>Zero-Waste School Campus Model</b>
+          <span class="ticker-meta">GHS Agumbe · Agumbe</span>
+          <span class="ticker-badge badge-achievement">Achievement</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1">
+          <span class="ticker-avatar i-road"></span>
+          <b>Youth Restore Village Check Dam Before Summer</b>
+          <span class="ticker-meta">Sagara Youth Collective · Anandapuram</span>
+          <span class="ticker-badge badge-story">Story</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1">
+          <span class="ticker-avatar i-bldg"></span>
+          <b>Digital Library Reaches 1,200 Rural Students</b>
+          <span class="ticker-meta">Shiralakoppa GP · Shiralakoppa</span>
+          <span class="ticker-badge badge-achievement">Achievement</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1">
+          <span class="ticker-avatar i-tap"></span>
+          <b>Solar Streetlights Brighten 8 Ward Roads</b>
+          <span class="ticker-meta">Anavatti Ward Committee · Anavatti</span>
+          <span class="ticker-badge badge-achievement">Achievement</span>
+        </a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero">
+    <h2>Welcome to <b>Gram Panchayat Portal</b></h2>
+    <p>Together for a Cleaner, Safer and Progressive Village</p>
+    <div class="swoosh"></div>
+    <div class="slogan">Sabka Saath<br>Sabka Vikas</div>
+  </section>
+
+  <div class="main">
+
+    <aside class="side">
+      <a class="on" href="index.html">🏠<span>Citizen<br>Dashboard</span></a>
+      <a href="admin.html">⚙️<span>Admin<br>Panel</span></a>
+      <a href="volunteer.html">🤝<span>Volunteer<br>Panel</span></a>
+      <img class="art" src="img/village-art.png" alt="">
+    </aside>
+
+    <main>
+      <section class="card">
+        <h3>📣 <span data-i18n="home.overviewTitle">Complaints Overview</span> <a class="all" href="track.html" data-i18n="home.viewAll">View All →</a></h3>
+        <div class="tiles">
+          <a class="tile t1" href="report.html">✏️<div><strong data-i18n="home.heroReport">Report a Problem</strong><small data-i18n="home.reportSub">Let us know about the issue</small></div><i>→</i></a>
+          <a class="tile t2" href="track.html">🔍<div><strong data-i18n="home.heroTrack">Track My Ticket</strong><small data-i18n="home.trackSub">Check the status</small></div><i>→</i></a>
+          <a class="tile t3" href="track.html">📋<div><strong data-i18n="home.viewTickets">View All Tickets</strong><small data-i18n="home.viewTicketsSub">Recent Tickets</small></div><i>→</i></a>
+        </div>
+      </section>
+
+      <!-- A2: Separate Complaint Status card (Completed vs Not Completed) -->
+      <section class="card cs-card" aria-labelledby="complaintStatusHeading">
+        <h3 id="complaintStatusHeading">📊 <span data-i18n="home.statusTitle">Complaint Status</span> <a class="all" href="track.html" data-i18n="home.viewAll">View All →</a></h3>
+
+        <div class="cs-grid">
+          <div class="cs-stat cs-done">
+            <span class="cs-icon" aria-hidden="true">✓</span>
+            <div class="cs-body">
+              <span class="cs-label" data-i18n="home.completed">Completed</span>
+              <div class="cs-num-row">
+                <b class="cs-num" data-stat="completed">78</b>
+                <span class="cs-pct" data-stat="completed-pct">65%</span>
+              </div>
+              <small data-i18n="home.completedDesc">Resolved &amp; verified by volunteer</small>
+            </div>
+          </div>
+
+          <div class="cs-stat cs-open">
+            <span class="cs-icon" aria-hidden="true">◷</span>
+            <div class="cs-body">
+              <span class="cs-label" data-i18n="home.notCompleted">Not Completed</span>
+              <div class="cs-num-row">
+                <b class="cs-num" data-stat="not-completed">42</b>
+                <span class="cs-pct" data-stat="not-completed-pct">35%</span>
+              </div>
+              <small data-i18n="home.notCompletedDesc">Total of <span data-stat="total">120</span> complaints</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-bar" role="img" aria-label="65 percent completed, 35 percent not completed">
+          <div class="cs-bar-done" style="width:65%"><span data-i18n="home.completedShort">Completed</span> 65%</div>
+          <div class="cs-bar-open" style="width:35%"><span data-i18n="home.notCompletedShort">Not Completed</span> 35%</div>
+        </div>
+
+        <div class="cs-chips" aria-label="Breakdown of not completed complaints">
+          <div class="cs-chip">
+            <span class="st-dot st-submitted" aria-hidden="true"></span>
+            <span data-i18n="status.submitted">Pending (Submitted)</span>
+            <b data-stat="submitted">12</b>
+          </div>
+          <div class="cs-chip">
+            <span class="st-dot st-in_progress" aria-hidden="true"></span>
+            <span data-i18n="status.in_progress">In Progress</span>
+            <b data-stat="in_progress">14</b>
+          </div>
+          <div class="cs-chip">
+            <span class="st-dot st-awaiting_verification" aria-hidden="true"></span>
+            <span data-i18n="status.awaiting_verification">Awaiting Verification</span>
+            <b data-stat="awaiting_verification">10</b>
+          </div>
+          <div class="cs-chip">
+            <span class="st-dot st-reopened" aria-hidden="true"></span>
+            <span data-i18n="status.reopened">Reopened</span>
+            <b data-stat="reopened">6</b>
+          </div>
+        </div>
+      </section>
+
+      <div class="row">
+        <section class="card">
+          <h3>📰 News &amp; Discovery <a class="all" href="news.html">View All →</a></h3>
+          <div class="tabs"><span class="on">All</span><span>District</span><span>Taluk</span><span>Gram</span><span>Village</span></div>
+          <div class="news">
+            <article class="n"><div class="img i-road"></div><div class="b"><b>New Road Construction Approved for Our Village</b><time>📅 Dec 16, 2025</time><a href="#">Read More →</a></div></article>
+            <article class="n"><div class="img i-tap"></div><div class="b"><b>Clean Drinking Water Initiative Launched</b><time>📅 Dec 14, 2025</time><a href="#">Read More →</a></div></article>
+            <article class="n"><div class="img i-tree"></div><div class="b"><b>Tree Plantation Drive This Sunday</b><time>📅 Dec 12, 2025</time><a href="#">Read More →</a></div></article>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>🏆 Success Stories <a class="all" href="stories.html">View All →</a></h3>
+          <div class="story i-woman">
+            <span class="arr l">‹</span><span class="arr r">›</span>
+            <div class="cap">Self-Help Group Boosts Village Economy</div>
+          </div>
+          <div class="dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="rc">
+      <section class="card panch">
+        <h3>📍 Our Gram Panchayat</h3>
+        <div class="img i-bldg"></div>
+        <div class="stats">
+          <div>👥 Total Population<b>12,450</b></div>
+          <div>🏠 Total Households<b>2,450</b></div>
+        </div>
+      </section>
+
+      <section class="card act">
+        <h3>🔔 Latest Activities</h3>
+        <ul>
+          <li><span class="dot" style="background:#f59e0b"></span><span>New complaint received<br>(Ticket #GP250789)</span><time>2h ago</time></li>
+          <li><span class="dot" style="background:#2e7d32"></span><span>Ticket #GP250788 marked as Fixed</span><time>3h ago</time></li>
+          <li><span class="dot" style="background:#1e88e5"></span><span>New News Published<br>(Development Scheme)</span><time>5h ago</time></li>
+          <li><span class="dot" style="background:#fff;border:2px solid #9ca3af"></span><span>Volunteer Verified Ticket<br>(Ticket #GP250787)</span><time>1d ago</time></li>
+        </ul>
+        <a class="btn" href="#">View All Activities →</a>
+      </section>
+    </aside>
+
+  </div>
+
+  <footer>
+    <div class="f"><img class="fl" src="img/panchayati-raj.png" alt=""><span>Panchayati Raj<br>Ministry of Panchayati Raj</span></div>
+    <div class="f"><b>🖥️</b><span><strong>eGramSwaraj</strong><br>Simplified Work Based<br>Accounting Application</span></div>
+    <div class="f"><b>75</b><span>Azadi Ka<br>Amrit Mahotsav</span></div>
+    <div class="tag">Empowering Villages...<br>Building a Developed India</div>
+    <div class="legal">
+      <span>Contact Us &nbsp;|&nbsp; Privacy Policy &nbsp;|&nbsp; Terms of Use</span>
+      <span>© 2025 Gram Panchayat. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+</div>
+<script src="js/ui.js"></script>
+</body>
+</html>

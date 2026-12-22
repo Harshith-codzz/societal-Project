@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Success Stories &amp; Achievements — Gram Panchayat Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <img class="logo-gov" src="img/india-ministry.png" alt="Ministry of Panchayati Raj, Government of India">
+    <div class="sep"></div>
+    <img class="logo-ka" src="img/karnataka-rdpr.png" alt="Rural Development and Panchayat Raj Department, Government of Karnataka">
+    <div class="sep"></div>
+    <div class="brand">
+      <img class="mark" src="img/sashakt-panchayat.png" alt="Sashakt Panchayat Satat Vikas">
+      <div>
+        <h1 data-i18n="app.brandTitle">Gram Panchayat</h1>
+        <p data-i18n="app.brandTagline">Digital Governance for a Developed Village</p>
+      </div>
+    </div>
+    <div class="right">
+      <img class="lg" src="img/digital-india.png" alt="Digital India, Power To Empower">
+      <div class="sep"></div>
+      <img class="lg" src="img/swachh-bharat.png" alt="Swachh Bharat">
+      <div class="lang-wrap">
+        <button type="button" class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">English ⌄</button>
+        <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Languages">
+          <li><button type="button" role="option" data-lang="en" aria-selected="true">English</button></li>
+          <li><button type="button" role="option" data-lang="kn" aria-selected="false">ಕನ್ನಡ</button></li>
+          <li><button type="button" role="option" data-lang="hi" aria-selected="false">हिन्दी</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="index.html" data-i18n="nav.home">🏠 Home</a>
+    <a href="report.html" data-i18n="nav.report">⚠️ Report a Problem</a>
+    <a href="track.html" data-i18n="nav.track">🔍 Track Ticket</a>
+    <a href="news.html" data-i18n="nav.news">📰 News &amp; Discovery</a>
+    <a class="on" href="stories.html" data-i18n="nav.stories">🏆 Success Stories</a>
+    <a href="map.html" data-i18n="nav.map">📍 Map</a>
+    <a class="login" href="login.html" data-i18n="nav.login">👤 Login ⌄</a>
+  </nav>
+
+  <!-- Reusable Success Stories & Achievements ticker -->
+  <section class="ticker" aria-label="Success Stories and Achievements ticker">
+    <a href="stories.html" class="ticker-label" data-i18n="ticker.label">🏆 Success Stories &amp; Achievements</a>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-woman" aria-hidden="true"></span><b data-i18n="ticker.item1.title">Solar-Powered Drip Irrigation Doubles Farm Yield</b><span class="ticker-meta">Manjunath Gowda · Gajanur</span><span class="ticker-badge badge-story" data-i18n="stories.typeStory">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-tap" aria-hidden="true"></span><b data-i18n="ticker.item2.title">100% Household Tap Water Coverage Achieved</b><span class="ticker-meta">Gajanur GP Team · Gajanur</span><span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-woman" aria-hidden="true"></span><b data-i18n="ticker.item3.title">Women SHG Launches Millet Processing Unit</b><span class="ticker-meta">Lakshmi SHG · Holehonnur</span><span class="ticker-badge badge-story" data-i18n="stories.typeStory">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-tree" aria-hidden="true"></span><b data-i18n="ticker.item4.title">Zero-Waste School Campus Model</b><span class="ticker-meta">GHS Agumbe · Agumbe</span><span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-road" aria-hidden="true"></span><b data-i18n="ticker.item5.title">Youth Restore Village Check Dam Before Summer</b><span class="ticker-meta">Sagara Youth Collective · Anandapuram</span><span class="ticker-badge badge-story" data-i18n="stories.typeStory">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-bldg" aria-hidden="true"></span><b data-i18n="ticker.item6.title">Digital Library Reaches 1,200 Rural Students</b><span class="ticker-meta">Shiralakoppa GP · Shiralakoppa</span><span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-tap" aria-hidden="true"></span><b data-i18n="ticker.item7.title">Solar Streetlights Brighten 8 Ward Roads</b><span class="ticker-meta">Anavatti Ward Committee · Anavatti</span><span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <!-- Duplicate set for seamless loop -->
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-woman"></span><b>Solar-Powered Drip Irrigation Doubles Farm Yield</b><span class="ticker-meta">Manjunath Gowda · Gajanur</span><span class="ticker-badge badge-story">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-tap"></span><b>100% Household Tap Water Coverage Achieved</b><span class="ticker-meta">Gajanur GP Team · Gajanur</span><span class="ticker-badge badge-achievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-woman"></span><b>Women SHG Launches Millet Processing Unit</b><span class="ticker-meta">Lakshmi SHG · Holehonnur</span><span class="ticker-badge badge-story">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-tree"></span><b>Zero-Waste School Campus Model</b><span class="ticker-meta">GHS Agumbe · Agumbe</span><span class="ticker-badge badge-achievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-road"></span><b>Youth Restore Village Check Dam Before Summer</b><span class="ticker-meta">Sagara Youth Collective · Anandapuram</span><span class="ticker-badge badge-story">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-bldg"></span><b>Digital Library Reaches 1,200 Rural Students</b><span class="ticker-meta">Shiralakoppa GP · Shiralakoppa</span><span class="ticker-badge badge-achievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-tap"></span><b>Solar Streetlights Brighten 8 Ward Roads</b><span class="ticker-meta">Anavatti Ward Committee · Anavatti</span><span class="ticker-badge badge-achievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slim inner page banner -->
+  <section class="page-banner">
+    <div class="breadcrumb">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <span aria-hidden="true">/</span>
+      <span data-i18n="stories.title">Success Stories</span>
+    </div>
+    <h2 data-i18n="stories.title">Success Stories &amp; Achievements</h2>
+    <p data-i18n="stories.subtitle">Inspiring work and milestones across Shivamogga villages.</p>
+  </section>
+
+  <main class="page-body">
+
+    <!-- Featured Banner -->
+    <section class="featured-story" aria-label="Featured story">
+      <div class="featured-media i-woman">
+        <span class="featured-badge" data-i18n="stories.featuredBadge">Featured</span>
+      </div>
+      <div class="featured-body">
+        <div class="story-card-badges">
+          <span class="ticker-badge badge-story" data-i18n="stories.typeStory">Success Story</span>
+          <span class="scheme-tag">PM-KUSUM / Krishi Bhagya</span>
+        </div>
+        <h3>Solar-Powered Drip Irrigation Doubles Farm Yield</h3>
+        <p>With support from Gajanur Gram Panchayat and state subsidy, Manjunath Gowda installed a solar pump and drip network on his 3-acre plot, cutting water usage in half.</p>
+        <div class="featured-meta">
+          <span>👤 Manjunath Gowda</span>
+          <span>📍 Gajanur</span>
+          <span>📅 Dec 10, 2026</span>
+        </div>
+        <div>
+          <button type="button" class="btn-primary" id="readFeaturedStory"
+            data-title="Solar-Powered Drip Irrigation Doubles Farm Yield"
+            data-person="Manjunath Gowda"
+            data-village="Gajanur"
+            data-date="Dec 10, 2026"
+            data-scheme="PM-KUSUM / Krishi Bhagya"
+            data-full-text="With support from Gajanur Gram Panchayat and state subsidy, Manjunath Gowda installed a solar pump and drip irrigation system on his 3-acre plot in Gajanur. Within one season, diesel costs dropped to zero, water consumption fell by nearly half, and vegetable output doubled — inspiring four neighboring farmers to apply for the next batch."
+            data-i18n="stories.readStory">Read Story</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="section-head">
+      <div class="tab-bar" id="storiesTabs" role="tablist" aria-label="Filter stories by type">
+        <button type="button" class="tab-btn on" role="tab" aria-selected="true" data-type="all" data-i18n="stories.tabAll">All</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-type="story" data-i18n="stories.tabStory">Success Stories</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-type="achievement" data-i18n="stories.tabAchievement">Achievements</button>
+      </div>
+    </div>
+
+    <!-- Loading & Error states -->
+    <div id="storiesLoading" class="state-box hidden" role="status">
+      <span class="spinner dark" aria-hidden="true"></span>
+      <h4 data-i18n="stories.loading">Loading stories...</h4>
+      <p>Fetching inspiring stories from Shivamogga villages.</p>
+    </div>
+    <div id="storiesError" class="state-box state-error hidden" role="alert">
+      <span class="state-icon" aria-hidden="true">⚠️</span>
+      <h4>Could not load stories</h4>
+      <p>Please try again in a moment.</p>
+    </div>
+
+    <!-- Empty state -->
+    <div id="storiesEmpty" class="state-box hidden" role="status">
+      <span class="state-icon" aria-hidden="true">🏆</span>
+      <h4 data-i18n="stories.empty">No stories or achievements found.</h4>
+      <p>Check back soon for new village milestones.</p>
+    </div>
+
+    <!-- Card Grid -->
+    <section class="stories-grid" id="storiesGrid">
+      <article class="story-card" data-type="achievement" data-person="Gajanur GP Team" data-village="Gajanur" data-scheme="Jal Jeevan Mission"
+        data-full-text="Every household in Gajanur village now has a functional tap connection backed by regular chlorination and weekly water quality checks conducted by local staff and youth volunteers.">
+        <div class="story-card-img i-tap"></div>
+        <div class="story-card-body">
+          <div class="story-card-badges">
+            <span class="ticker-badge badge-achievement">Achievement</span>
+            <span class="scheme-tag">Jal Jeevan Mission</span>
+          </div>
+          <h4>100% Household Tap Water Coverage Achieved</h4>
+          <span class="story-card-person">Gajanur GP Team · Gajanur</span>
+          <div class="story-card-foot">
+            <time>Dec 05, 2026</time>
+            <button type="button" class="btn-outline btn-sm" data-read-story data-i18n="stories.readStory">Read Story</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="story-card" data-type="story" data-person="Lakshmi SHG" data-village="Holehonnur" data-scheme="NRLM / Sanjeevini"
+        data-full-text="Twelve women members of Lakshmi Self-Help Group in Holehonnur started a ragi and millet flour processing unit with panchayat guidance. Today they supply local midday meal schools and nearby markets, creating steady rural income.">
+        <div class="story-card-img i-woman"></div>
+        <div class="story-card-body">
+          <div class="story-card-badges">
+            <span class="ticker-badge badge-story">Success Story</span>
+            <span class="scheme-tag">NRLM / Sanjeevini</span>
+          </div>
+          <h4>Women SHG Launches Millet Processing Unit</h4>
+          <span class="story-card-person">Lakshmi SHG · Holehonnur</span>
+          <div class="story-card-foot">
+            <time>Nov 28, 2026</time>
+            <button type="button" class="btn-outline btn-sm" data-read-story data-i18n="stories.readStory">Read Story</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="story-card" data-type="achievement" data-person="Government High School Agumbe" data-village="Agumbe" data-scheme="Swachh Bharat Mission (G)"
+        data-full-text="Students and teachers at GHS Agumbe built wet-waste composting pits, colour-coded segregation bins, and a rooftop rainwater harvesting tank — making the campus a zero-waste model for Thirthahalli taluk.">
+        <div class="story-card-img i-tree"></div>
+        <div class="story-card-body">
+          <div class="story-card-badges">
+            <span class="ticker-badge badge-achievement">Achievement</span>
+            <span class="scheme-tag">Swachh Bharat Mission (G)</span>
+          </div>
+          <h4>Zero-Waste School Campus Model</h4>
+          <span class="story-card-person">GHS Agumbe · Agumbe</span>
+          <div class="story-card-foot">
+            <time>Nov 20, 2026</time>
+            <button type="button" class="btn-outline btn-sm" data-read-story data-i18n="stories.readStory">Read Story</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="story-card" data-type="story" data-person="Sagara Youth Collective" data-village="Anandapuram" data-scheme="MGNREGA Convergence"
+        data-full-text="Over 40 youth volunteers teamed up over two weekends to desilt the Anandapuram check dam before summer, significantly improving groundwater recharge for nearby borewells and kitchen gardens.">
+        <div class="story-card-img i-road"></div>
+        <div class="story-card-body">
+          <div class="story-card-badges">
+            <span class="ticker-badge badge-story">Success Story</span>
+            <span class="scheme-tag">MGNREGA Convergence</span>
+          </div>
+          <h4>Youth Volunteers Restore Village Check Dam</h4>
+          <span class="story-card-person">Sagara Youth Collective · Anandapuram</span>
+          <div class="story-card-foot">
+            <time>Nov 12, 2026</time>
+            <button type="button" class="btn-outline btn-sm" data-read-story data-i18n="stories.readStory">Read Story</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="story-card" data-type="achievement" data-person="Shiralakoppa GP Library" data-village="Shiralakoppa" data-scheme="Panchayat Digital Hub"
+        data-full-text="With upgraded computers and quiet study seating, the Shiralakoppa Gram Panchayat digital library now supports over 1,200 students preparing for board and competitive exams.">
+        <div class="story-card-img i-bldg"></div>
+        <div class="story-card-body">
+          <div class="story-card-badges">
+            <span class="ticker-badge badge-achievement">Achievement</span>
+            <span class="scheme-tag">Panchayat Digital Hub</span>
+          </div>
+          <h4>Digital Library Reaches 1,200 Rural Students</h4>
+          <span class="story-card-person">Shiralakoppa GP · Shiralakoppa</span>
+          <div class="story-card-foot">
+            <time>Nov 04, 2026</time>
+            <button type="button" class="btn-outline btn-sm" data-read-story data-i18n="stories.readStory">Read Story</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="story-card" data-type="achievement" data-person="Anavatti Ward Committee" data-village="Anavatti" data-scheme="15th Finance Commission"
+        data-full-text="Eight dark rural link stretches across Anavatti GP now feature bright, battery-backed solar LED streetlights installed and maintained through transparent ward budgeting.">
+        <div class="story-card-img i-tap"></div>
+        <div class="story-card-body">
+          <div class="story-card-badges">
+            <span class="ticker-badge badge-achievement">Achievement</span>
+            <span class="scheme-tag">15th Finance Commission</span>
+          </div>
+          <h4>Solar Streetlights Brighten 8 Ward Roads</h4>
+          <span class="story-card-person">Anavatti Ward Committee · Anavatti</span>
+          <div class="story-card-foot">
+            <time>Oct 28, 2026</time>
+            <button type="button" class="btn-outline btn-sm" data-read-story data-i18n="stories.readStory">Read Story</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Read Story Modal -->
+  <div class="modal-backdrop hidden" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="story-card-badges">
+            <span class="ticker-badge badge-story" id="storyModalBadge">Success Story</span>
+            <span class="scheme-tag" id="storyModalScheme">Scheme</span>
+          </div>
+          <h3 id="storyModalTitle" style="margin-top:8px">Story Title</h3>
+          <p class="muted" style="margin-top:4px"><span id="storyModalPerson"></span> · <span id="storyModalDate"></span></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="storyModal" aria-label="Close modal">×</button>
+      </div>
+      <p id="storyModalBody" style="font-size:14px;line-height:1.65"></p>
+      <div class="modal-foot">
+        <button type="button" class="btn-primary" data-close-modal="storyModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f"><img class="fl" src="img/panchayati-raj.png" alt=""><span>Panchayati Raj<br>Ministry of Panchayati Raj</span></div>
+    <div class="f"><b>🖥️</b><span><strong>eGramSwaraj</strong><br>Simplified Work Based<br>Accounting Application</span></div>
+    <div class="f"><b>75</b><span>Azadi Ka<br>Amrit Mahotsav</span></div>
+    <div class="tag">Empowering Villages...<br>Building a Developed India</div>
+    <div class="legal">
+      <span>Contact Us &nbsp;|&nbsp; Privacy Policy &nbsp;|&nbsp; Terms of Use</span>
+      <span>© 2025 Gram Panchayat. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+</div>
+<script src="js/ui.js"></script>
+<script src="js/stories.js"></script>
+</body>
+</html>

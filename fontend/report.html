@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a Problem — Gram Panchayat Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <img class="logo-gov" src="img/india-ministry.png" alt="Ministry of Panchayati Raj, Government of India">
+    <div class="sep"></div>
+    <img class="logo-ka" src="img/karnataka-rdpr.png" alt="Rural Development and Panchayat Raj Department, Government of Karnataka">
+    <div class="sep"></div>
+    <div class="brand">
+      <img class="mark" src="img/sashakt-panchayat.png" alt="Sashakt Panchayat Satat Vikas">
+      <div>
+        <h1 data-i18n="app.brandTitle">Gram Panchayat</h1>
+        <p data-i18n="app.brandTagline">Digital Governance for a Developed Village</p>
+      </div>
+    </div>
+    <div class="right">
+      <img class="lg" src="img/digital-india.png" alt="Digital India, Power To Empower">
+      <div class="sep"></div>
+      <img class="lg" src="img/swachh-bharat.png" alt="Swachh Bharat">
+      <div class="lang-wrap">
+        <button type="button" class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">English ⌄</button>
+        <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Languages">
+          <li><button type="button" role="option" data-lang="en" aria-selected="true">English</button></li>
+          <li><button type="button" role="option" data-lang="kn" aria-selected="false">ಕನ್ನಡ</button></li>
+          <li><button type="button" role="option" data-lang="hi" aria-selected="false">हिन्दी</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="index.html" data-i18n="nav.home">🏠 Home</a>
+    <a class="on" href="report.html" data-i18n="nav.report">⚠️ Report a Problem</a>
+    <a href="track.html" data-i18n="nav.track">🔍 Track Ticket</a>
+    <a href="news.html" data-i18n="nav.news">📰 News &amp; Discovery</a>
+    <a href="stories.html" data-i18n="nav.stories">🏆 Success Stories</a>
+    <a href="map.html" data-i18n="nav.map">📍 Map</a>
+    <a class="login" href="login.html" data-i18n="nav.login">👤 Login ⌄</a>
+  </nav>
+
+  <!-- Reusable Success Stories & Achievements ticker -->
+  <section class="ticker" aria-label="Success Stories and Achievements ticker">
+    <a href="stories.html" class="ticker-label" data-i18n="ticker.label">🏆 Success Stories &amp; Achievements</a>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-woman" aria-hidden="true"></span><b data-i18n="ticker.item1.title">Solar-Powered Drip Irrigation Doubles Farm Yield</b><span class="ticker-meta">Manjunath Gowda · Gajanur</span><span class="ticker-badge badge-story" data-i18n="stories.typeStory">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-tap" aria-hidden="true"></span><b data-i18n="ticker.item2.title">100% Household Tap Water Coverage Achieved</b><span class="ticker-meta">Gajanur GP Team · Gajanur</span><span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-woman" aria-hidden="true"></span><b data-i18n="ticker.item3.title">Women SHG Launches Millet Processing Unit</b><span class="ticker-meta">Lakshmi SHG · Holehonnur</span><span class="ticker-badge badge-story" data-i18n="stories.typeStory">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-tree" aria-hidden="true"></span><b data-i18n="ticker.item4.title">Zero-Waste School Campus Model</b><span class="ticker-meta">GHS Agumbe · Agumbe</span><span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-road" aria-hidden="true"></span><b data-i18n="ticker.item5.title">Youth Restore Village Check Dam Before Summer</b><span class="ticker-meta">Sagara Youth Collective · Anandapuram</span><span class="ticker-badge badge-story" data-i18n="stories.typeStory">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-bldg" aria-hidden="true"></span><b data-i18n="ticker.item6.title">Digital Library Reaches 1,200 Rural Students</b><span class="ticker-meta">Shiralakoppa GP · Shiralakoppa</span><span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-tap" aria-hidden="true"></span><b data-i18n="ticker.item7.title">Solar Streetlights Brighten 8 Ward Roads</b><span class="ticker-meta">Anavatti Ward Committee · Anavatti</span><span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <!-- Duplicate set for seamless loop -->
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-woman"></span><b>Solar-Powered Drip Irrigation Doubles Farm Yield</b><span class="ticker-meta">Manjunath Gowda · Gajanur</span><span class="ticker-badge badge-story">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-tap"></span><b>100% Household Tap Water Coverage Achieved</b><span class="ticker-meta">Gajanur GP Team · Gajanur</span><span class="ticker-badge badge-achievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-woman"></span><b>Women SHG Launches Millet Processing Unit</b><span class="ticker-meta">Lakshmi SHG · Holehonnur</span><span class="ticker-badge badge-story">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-tree"></span><b>Zero-Waste School Campus Model</b><span class="ticker-meta">GHS Agumbe · Agumbe</span><span class="ticker-badge badge-achievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-road"></span><b>Youth Restore Village Check Dam Before Summer</b><span class="ticker-meta">Sagara Youth Collective · Anandapuram</span><span class="ticker-badge badge-story">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-bldg"></span><b>Digital Library Reaches 1,200 Rural Students</b><span class="ticker-meta">Shiralakoppa GP · Shiralakoppa</span><span class="ticker-badge badge-achievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-tap"></span><b>Solar Streetlights Brighten 8 Ward Roads</b><span class="ticker-meta">Anavatti Ward Committee · Anavatti</span><span class="ticker-badge badge-achievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slim inner page banner -->
+  <section class="page-banner">
+    <div class="breadcrumb">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <span aria-hidden="true">/</span>
+      <span data-i18n="report.title">Report a Problem</span>
+    </div>
+    <h2 data-i18n="report.title">Report a Problem</h2>
+    <p data-i18n="report.subtitle">Submit a local issue in your village. No account is needed.</p>
+  </section>
+
+  <main class="page-body narrow">
+
+    <!-- Data states for cascading locations -->
+    <div id="reportLoading" class="state-box hidden" role="status">
+      <span class="spinner dark" aria-hidden="true"></span>
+      <h4 data-i18n="report.loadingLocations">Loading Shivamogga villages...</h4>
+      <p>Please wait while location dropdowns are prepared.</p>
+    </div>
+    <div id="reportError" class="state-box state-error hidden" role="alert">
+      <span class="state-icon" aria-hidden="true">⚠️</span>
+      <h4 data-i18n="location.errLoadTaluks">Could not load taluks.</h4>
+      <p>Please check your connection and try again.</p>
+    </div>
+
+    <!-- S2: Complaint Form Card -->
+    <section class="card" id="reportFormCard">
+      <div class="section-head">
+        <h3>📝 <span data-i18n="report.formHeading">Complaint Submission Form</span></h3>
+        <button type="button" class="btn-ghost btn-sm" id="previewSuccessBtn" data-i18n="report.previewCreated">Preview Ticket Created State</button>
+      </div>
+
+      <form id="reportForm" novalidate>
+        <!-- Step 1: Location -->
+        <div class="form-step">
+          <div class="form-step-title" data-i18n="report.sectionLocation">1. Where is the problem?</div>
+          <div class="field" id="fieldLocation">
+            <div class="form-grid">
+              <div class="field" style="margin-bottom:0">
+                <label for="repTaluk"><span data-i18n="location.taluk">Taluk</span><span class="req">*</span></label>
+                <select id="repTaluk" name="taluk" required></select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="repGram"><span data-i18n="location.gram">Gram Panchayat</span><span class="req">*</span></label>
+                <select id="repGram" name="gram" required></select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="repVillage"><span data-i18n="location.village">Village</span><span class="req">*</span></label>
+                <select id="repVillage" name="village" required></select>
+              </div>
+            </div>
+            <span class="field-error" data-i18n="report.errLocation">Please select Taluk, Gram Panchayat, and Village.</span>
+          </div>
+        </div>
+
+        <!-- Step 2: Category -->
+        <div class="form-step">
+          <div class="form-step-title" data-i18n="report.sectionCategory">2. Problem Category</div>
+          <div class="field" id="fieldCategory">
+            <div class="cat-grid" role="radiogroup" aria-label="Problem category">
+              <label class="cat-card">
+                <input type="radio" name="category" value="water">
+                <span class="cat-icon" aria-hidden="true">💧</span>
+                <span data-i18n="report.cat.water">Water</span>
+              </label>
+              <label class="cat-card">
+                <input type="radio" name="category" value="roads">
+                <span class="cat-icon" aria-hidden="true">🛣️</span>
+                <span data-i18n="report.cat.roads">Roads</span>
+              </label>
+              <label class="cat-card">
+                <input type="radio" name="category" value="electricity">
+                <span class="cat-icon" aria-hidden="true">💡</span>
+                <span data-i18n="report.cat.electricity">Electricity</span>
+              </label>
+              <label class="cat-card">
+                <input type="radio" name="category" value="sanitation">
+                <span class="cat-icon" aria-hidden="true">🧹</span>
+                <span data-i18n="report.cat.sanitation">Sanitation</span>
+              </label>
+              <label class="cat-card">
+                <input type="radio" name="category" value="other">
+                <span class="cat-icon" aria-hidden="true">📌</span>
+                <span data-i18n="report.cat.other">Other</span>
+              </label>
+            </div>
+            <span class="field-error" data-i18n="report.errCategory">Please choose a category.</span>
+          </div>
+        </div>
+
+        <!-- Step 3: Description + Voice -->
+        <div class="form-step">
+          <div class="field" id="fieldDesc">
+            <label for="repDesc"><span data-i18n="report.descriptionLabel">3. Describe the problem</span><span class="req">*</span></label>
+            <div class="desc-wrap">
+              <textarea id="repDesc" name="description" minlength="10" maxlength="1000" required
+                placeholder="Explain the issue clearly (at least 10 characters)..."
+                data-i18n-placeholder="report.descriptionPlaceholder"></textarea>
+              <button type="button" class="voice-btn" id="voiceBtn" aria-label="Speak description">
+                <span aria-hidden="true" style="font-size:20px">🎤</span>
+                <span class="voice-label" data-i18n="report.voiceSpeak">Speak</span>
+              </button>
+            </div>
+            <div class="char-row">
+              <span id="voiceStatus" class="field-help" role="status"></span>
+              <span id="descCharCount">0 / 1000</span>
+            </div>
+            <span class="field-error" data-i18n="report.errDescription">Description must be between 10 and 1000 characters.</span>
+          </div>
+        </div>
+
+        <!-- Step 4: Photo upload -->
+        <div class="form-step">
+          <div class="field" id="fieldPhoto">
+            <label for="repPhoto" data-i18n="report.photoLabel">4. Photo (optional, JPG or PNG, max 5 MB)</label>
+            <label class="photo-drop" for="repPhoto">
+              <span style="font-size:24px" aria-hidden="true">📷</span>
+              <strong data-i18n="report.photoDrop">Click to upload or capture a photo</strong>
+              <small class="muted">Accepted: JPG or PNG · Maximum size 5 MB</small>
+              <input type="file" id="repPhoto" name="photo" accept="image/jpeg,image/png" class="sr-only">
+            </label>
+            <div class="photo-preview hidden" id="photoPreview">
+              <img id="previewImg" alt="Selected complaint photo preview">
+              <div class="pp-meta">
+                <strong id="previewName" style="color:var(--tx);display:block">photo.jpg</strong>
+                <span id="previewSize">0.00 MB</span>
+              </div>
+              <button type="button" class="btn-outline btn-sm" id="removePhotoBtn" data-i18n="report.removePhoto">Remove</button>
+            </div>
+            <span class="field-error" data-i18n="report.errPhotoType">Only JPG and PNG photos up to 5 MB are allowed.</span>
+          </div>
+        </div>
+
+        <!-- Step 5 & 6: Contact details -->
+        <div class="form-step">
+          <div class="form-grid-2">
+            <div class="field" id="fieldName">
+              <label for="repName"><span data-i18n="report.nameLabel">5. Your Name</span><span class="req">*</span></label>
+              <input type="text" id="repName" name="name" maxlength="100" required
+                placeholder="Enter your full name" data-i18n-placeholder="report.namePlaceholder">
+              <span class="field-error" data-i18n="report.errName">Name must be between 2 and 100 characters.</span>
+            </div>
+            <div class="field" id="fieldPhone">
+              <label for="repPhone"><span data-i18n="report.phoneLabel">6. Phone Number</span><span class="req">*</span></label>
+              <input type="tel" id="repPhone" name="phone" maxlength="10" pattern="[6-9][0-9]{9}" required
+                placeholder="10-digit mobile number (starts with 6-9)" data-i18n-placeholder="report.phonePlaceholder">
+              <span class="field-error" data-i18n="report.errPhone">Enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.</span>
+            </div>
+          </div>
+          <p class="alert alert-info">🔒 <span data-i18n="report.phoneNote">Your name and mobile number are visible only to the panchayat office.</span></p>
+        </div>
+
+        <button type="submit" class="btn-primary btn-lg btn-block" id="submitComplaintBtn">
+          <span class="spinner hidden" id="submitSpinner" aria-hidden="true"></span>
+          <span id="submitLabel" data-i18n="report.submit">Submit Complaint</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- S3: Ticket Created State -->
+    <section class="card ticket-success hidden" id="ticketSuccessCard" aria-live="polite">
+      <div class="success-circle" aria-hidden="true">✓</div>
+      <h3 style="justify-content:center;font-size:24px;color:var(--g1)" data-i18n="report.successTitle">Complaint Submitted!</h3>
+      <p class="muted" style="margin-top:6px" data-i18n="report.saveNote">Save this Ticket ID. You need it to track your complaint.</p>
+
+      <div class="ticket-id-box">
+        <small data-i18n="report.ticketLabel">Your Ticket ID</small>
+        <b id="createdTicketId">GP-7K4M2Q</b>
+        <button type="button" class="btn-secondary btn-sm" id="copyTicketBtn" data-i18n="report.copyTicket">Copy Ticket ID</button>
+      </div>
+
+      <div class="success-actions">
+        <a class="btn-primary" id="trackThisTicketBtn" href="track.html?id=GP-7K4M2Q" data-i18n="report.trackTicket">Track this ticket</a>
+        <button type="button" class="btn-outline" id="reportAnotherBtn" data-i18n="report.reportAnother">Report another problem</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="f"><img class="fl" src="img/panchayati-raj.png" alt=""><span>Panchayati Raj<br>Ministry of Panchayati Raj</span></div>
+    <div class="f"><b>🖥️</b><span><strong>eGramSwaraj</strong><br>Simplified Work Based<br>Accounting Application</span></div>
+    <div class="f"><b>75</b><span>Azadi Ka<br>Amrit Mahotsav</span></div>
+    <div class="tag">Empowering Villages...<br>Building a Developed India</div>
+    <div class="legal">
+      <span>Contact Us &nbsp;|&nbsp; Privacy Policy &nbsp;|&nbsp; Terms of Use</span>
+      <span>© 2025 Gram Panchayat. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+</div>
+<script src="js/ui.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>

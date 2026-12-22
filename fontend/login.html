@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login — Gram Panchayat Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <img class="logo-gov" src="img/india-ministry.png" alt="Ministry of Panchayati Raj, Government of India">
+    <div class="sep"></div>
+    <img class="logo-ka" src="img/karnataka-rdpr.png" alt="Rural Development and Panchayat Raj Department, Government of Karnataka">
+    <div class="sep"></div>
+    <div class="brand">
+      <img class="mark" src="img/sashakt-panchayat.png" alt="Sashakt Panchayat Satat Vikas">
+      <div>
+        <h1 data-i18n="app.brandTitle">Gram Panchayat</h1>
+        <p data-i18n="app.brandTagline">Digital Governance for a Developed Village</p>
+      </div>
+    </div>
+    <div class="right">
+      <img class="lg" src="img/digital-india.png" alt="Digital India, Power To Empower">
+      <div class="sep"></div>
+      <img class="lg" src="img/swachh-bharat.png" alt="Swachh Bharat">
+      <div class="lang-wrap">
+        <button type="button" class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">English ⌄</button>
+        <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Languages">
+          <li><button type="button" role="option" data-lang="en" aria-selected="true">English</button></li>
+          <li><button type="button" role="option" data-lang="kn" aria-selected="false">ಕನ್ನಡ</button></li>
+          <li><button type="button" role="option" data-lang="hi" aria-selected="false">हिन्दी</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- No navbar link active on login.html -->
+  <nav aria-label="Main navigation">
+    <a href="index.html" data-i18n="nav.home">🏠 Home</a>
+    <a href="report.html" data-i18n="nav.report">⚠️ Report a Problem</a>
+    <a href="track.html" data-i18n="nav.track">🔍 Track Ticket</a>
+    <a href="news.html" data-i18n="nav.news">📰 News &amp; Discovery</a>
+    <a href="stories.html" data-i18n="nav.stories">🏆 Success Stories</a>
+    <a href="map.html" data-i18n="nav.map">📍 Map</a>
+    <a class="login" href="login.html" data-i18n="nav.login">👤 Login ⌄</a>
+  </nav>
+
+  <!-- Slim inner page banner (no ticker on login.html) -->
+  <section class="page-banner">
+    <div class="breadcrumb">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <span aria-hidden="true">/</span>
+      <span data-i18n="nav.login">Login</span>
+    </div>
+    <h2 data-i18n="login.title">Staff &amp; Volunteer Login</h2>
+    <p data-i18n="login.subtitle">Sign in to manage complaints or verify completed work.</p>
+  </section>
+
+  <main class="page-body auth-body">
+    <section class="card auth-card">
+
+      <div class="auth-tabs" role="tablist" aria-label="Select login role">
+        <button type="button" class="tab-btn on" id="tabAdminLogin" role="tab" aria-selected="true" data-i18n="login.tabAdmin">⚙️ Admin</button>
+        <button type="button" class="tab-btn" id="tabVolunteerLogin" role="tab" aria-selected="false" data-i18n="login.tabVolunteer">🤝 Volunteer</button>
+      </div>
+
+      <!-- Error & Too many attempts states -->
+      <div id="loginError" class="alert alert-error hidden" role="alert">
+        <span>⚠️</span>
+        <span>Invalid credentials. Please check your details and try again.</span>
+      </div>
+      <div id="loginRateLimit" class="alert alert-warn hidden" role="alert">
+        <span>⏳</span>
+        <span>Too many failed login attempts. For security, please wait 15 minutes before trying again.</span>
+      </div>
+
+      <!-- Admin Login Form -->
+      <form id="adminLoginForm" novalidate>
+        <div class="field" id="fieldAdminUser">
+          <label for="adminUser" data-i18n="login.username">Username</label>
+          <input type="text" id="adminUser" name="username" autocomplete="username" placeholder="Enter admin username" required>
+          <span class="field-error">Please enter your username.</span>
+        </div>
+        <div class="field" id="fieldAdminPass">
+          <label for="adminPass" data-i18n="login.password">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="adminPass" name="password" autocomplete="current-password" placeholder="Enter password" required>
+            <button type="button" class="pw-toggle" data-toggle-secret="adminPass" aria-label="Show password">Show</button>
+          </div>
+          <span class="field-error">Please enter your password.</span>
+        </div>
+        <button type="submit" class="btn-primary btn-lg btn-block" id="adminLoginBtn">
+          <span class="spinner hidden" id="adminLoginSpinner" aria-hidden="true"></span>
+          <span data-i18n="login.signIn">Login</span>
+        </button>
+      </form>
+
+      <!-- Volunteer Login Form -->
+      <form id="volunteerLoginForm" class="hidden" novalidate>
+        <div class="field" id="fieldVolPhone">
+          <label for="volPhone" data-i18n="login.phone">Phone Number</label>
+          <input type="tel" id="volPhone" name="phone" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required>
+          <span class="field-error">Enter a valid 10-digit mobile number starting with 6–9.</span>
+        </div>
+        <div class="field" id="fieldVolPin">
+          <label for="volPin" data-i18n="login.pin">PIN (4 to 6 digits)</label>
+          <div class="pw-wrap">
+            <input type="password" id="volPin" name="pin" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" placeholder="Enter 4 to 6 digit PIN" required>
+            <button type="button" class="pw-toggle" data-toggle-secret="volPin" aria-label="Show PIN">Show</button>
+          </div>
+          <span class="field-error">Enter your 4 to 6 digit numeric PIN.</span>
+        </div>
+        <button type="submit" class="btn-primary btn-lg btn-block" id="volLoginBtn">
+          <span class="spinner hidden" id="volLoginSpinner" aria-hidden="true"></span>
+          <span data-i18n="login.signIn">Login</span>
+        </button>
+      </form>
+
+      <div class="auth-hint">
+        <strong>Demo mode (static HTML):</strong> Citizens do not need an account to <a href="report.html" style="color:var(--g2);text-decoration:underline">report</a> or <a href="track.html" style="color:var(--g2);text-decoration:underline">track</a> a complaint.
+        <div class="auth-demo-toggle">
+          <button type="button" class="btn-ghost btn-sm" id="demoErrorBtn">Preview error</button>
+          <button type="button" class="btn-ghost btn-sm" id="demoRateBtn">Preview too many attempts</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="f"><img class="fl" src="img/panchayati-raj.png" alt=""><span>Panchayati Raj<br>Ministry of Panchayati Raj</span></div>
+    <div class="f"><b>🖥️</b><span><strong>eGramSwaraj</strong><br>Simplified Work Based<br>Accounting Application</span></div>
+    <div class="f"><b>75</b><span>Azadi Ka<br>Amrit Mahotsav</span></div>
+    <div class="tag">Empowering Villages...<br>Building a Developed India</div>
+    <div class="legal">
+      <span>Contact Us &nbsp;|&nbsp; Privacy Policy &nbsp;|&nbsp; Terms of Use</span>
+      <span>© 2025 Gram Panchayat. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+</div>
+<script src="js/ui.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

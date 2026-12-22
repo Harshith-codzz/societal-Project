@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Ticket — Gram Panchayat Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <img class="logo-gov" src="img/india-ministry.png" alt="Ministry of Panchayati Raj, Government of India">
+    <div class="sep"></div>
+    <img class="logo-ka" src="img/karnataka-rdpr.png" alt="Rural Development and Panchayat Raj Department, Government of Karnataka">
+    <div class="sep"></div>
+    <div class="brand">
+      <img class="mark" src="img/sashakt-panchayat.png" alt="Sashakt Panchayat Satat Vikas">
+      <div>
+        <h1 data-i18n="app.brandTitle">Gram Panchayat</h1>
+        <p data-i18n="app.brandTagline">Digital Governance for a Developed Village</p>
+      </div>
+    </div>
+    <div class="right">
+      <img class="lg" src="img/digital-india.png" alt="Digital India, Power To Empower">
+      <div class="sep"></div>
+      <img class="lg" src="img/swachh-bharat.png" alt="Swachh Bharat">
+      <div class="lang-wrap">
+        <button type="button" class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">English ⌄</button>
+        <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Languages">
+          <li><button type="button" role="option" data-lang="en" aria-selected="true">English</button></li>
+          <li><button type="button" role="option" data-lang="kn" aria-selected="false">ಕನ್ನಡ</button></li>
+          <li><button type="button" role="option" data-lang="hi" aria-selected="false">हिन्दी</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="index.html" data-i18n="nav.home">🏠 Home</a>
+    <a href="report.html" data-i18n="nav.report">⚠️ Report a Problem</a>
+    <a class="on" href="track.html" data-i18n="nav.track">🔍 Track Ticket</a>
+    <a href="news.html" data-i18n="nav.news">📰 News &amp; Discovery</a>
+    <a href="stories.html" data-i18n="nav.stories">🏆 Success Stories</a>
+    <a href="map.html" data-i18n="nav.map">📍 Map</a>
+    <a class="login" href="login.html" data-i18n="nav.login">👤 Login ⌄</a>
+  </nav>
+
+  <!-- Reusable Success Stories & Achievements ticker -->
+  <section class="ticker" aria-label="Success Stories and Achievements ticker">
+    <a href="stories.html" class="ticker-label" data-i18n="ticker.label">🏆 Success Stories &amp; Achievements</a>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-woman" aria-hidden="true"></span><b data-i18n="ticker.item1.title">Solar-Powered Drip Irrigation Doubles Farm Yield</b><span class="ticker-meta">Manjunath Gowda · Gajanur</span><span class="ticker-badge badge-story" data-i18n="stories.typeStory">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-tap" aria-hidden="true"></span><b data-i18n="ticker.item2.title">100% Household Tap Water Coverage Achieved</b><span class="ticker-meta">Gajanur GP Team · Gajanur</span><span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-woman" aria-hidden="true"></span><b data-i18n="ticker.item3.title">Women SHG Launches Millet Processing Unit</b><span class="ticker-meta">Lakshmi SHG · Holehonnur</span><span class="ticker-badge badge-story" data-i18n="stories.typeStory">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-tree" aria-hidden="true"></span><b data-i18n="ticker.item4.title">Zero-Waste School Campus Model</b><span class="ticker-meta">GHS Agumbe · Agumbe</span><span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-road" aria-hidden="true"></span><b data-i18n="ticker.item5.title">Youth Restore Village Check Dam Before Summer</b><span class="ticker-meta">Sagara Youth Collective · Anandapuram</span><span class="ticker-badge badge-story" data-i18n="stories.typeStory">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-bldg" aria-hidden="true"></span><b data-i18n="ticker.item6.title">Digital Library Reaches 1,200 Rural Students</b><span class="ticker-meta">Shiralakoppa GP · Shiralakoppa</span><span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html"><span class="ticker-avatar i-tap" aria-hidden="true"></span><b data-i18n="ticker.item7.title">Solar Streetlights Brighten 8 Ward Roads</b><span class="ticker-meta">Anavatti Ward Committee · Anavatti</span><span class="ticker-badge badge-achievement" data-i18n="stories.typeAchievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <!-- Duplicate set for seamless loop -->
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-woman"></span><b>Solar-Powered Drip Irrigation Doubles Farm Yield</b><span class="ticker-meta">Manjunath Gowda · Gajanur</span><span class="ticker-badge badge-story">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-tap"></span><b>100% Household Tap Water Coverage Achieved</b><span class="ticker-meta">Gajanur GP Team · Gajanur</span><span class="ticker-badge badge-achievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-woman"></span><b>Women SHG Launches Millet Processing Unit</b><span class="ticker-meta">Lakshmi SHG · Holehonnur</span><span class="ticker-badge badge-story">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-tree"></span><b>Zero-Waste School Campus Model</b><span class="ticker-meta">GHS Agumbe · Agumbe</span><span class="ticker-badge badge-achievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-road"></span><b>Youth Restore Village Check Dam Before Summer</b><span class="ticker-meta">Sagara Youth Collective · Anandapuram</span><span class="ticker-badge badge-story">Story</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-bldg"></span><b>Digital Library Reaches 1,200 Rural Students</b><span class="ticker-meta">Shiralakoppa GP · Shiralakoppa</span><span class="ticker-badge badge-achievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <a class="ticker-item" href="stories.html" aria-hidden="true" tabindex="-1"><span class="ticker-avatar i-tap"></span><b>Solar Streetlights Brighten 8 Ward Roads</b><span class="ticker-meta">Anavatti Ward Committee · Anavatti</span><span class="ticker-badge badge-achievement">Achievement</span></a>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slim inner page banner -->
+  <section class="page-banner">
+    <div class="breadcrumb">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <span aria-hidden="true">/</span>
+      <span data-i18n="track.title">Track Ticket</span>
+    </div>
+    <h2 data-i18n="track.title">Track Ticket</h2>
+    <p data-i18n="track.subtitle">Enter your Ticket ID (e.g. GP-7K4M2Q) to see the current status and timeline.</p>
+  </section>
+
+  <main class="page-body narrow">
+
+    <!-- Search Card -->
+    <section class="card">
+      <form id="trackForm" novalidate>
+        <div class="track-search">
+          <div class="field" id="trackField">
+            <label for="trackInput" data-i18n="track.inputLabel">Ticket ID</label>
+            <input type="text" id="trackInput" value="GP-7K4M2Q" placeholder="GP-XXXXXX" data-i18n-placeholder="track.inputPlaceholder">
+            <span class="field-error" data-i18n="track.invalidFormat">Please enter a Ticket ID to search.</span>
+          </div>
+          <button type="submit" class="btn-primary" data-i18n="track.button">🔍 Track</button>
+        </div>
+      </form>
+      <div class="track-samples">
+        <span>Try sample IDs:</span>
+        <button type="button" class="sample-chip" data-sample-ticket="GP-7K4M2Q">GP-7K4M2Q (Resolved)</button>
+        <button type="button" class="sample-chip" data-sample-ticket="GP-5R8N3T">GP-5R8N3T (Awaiting Verification)</button>
+        <button type="button" class="sample-chip" data-sample-ticket="GP-2P9W4L">GP-2P9W4L (Reopened)</button>
+        <button type="button" class="sample-chip" data-sample-ticket="GP-4M1Q6X">GP-4M1Q6X (In Progress)</button>
+        <button type="button" class="sample-chip" data-sample-ticket="GP-000000">GP-000000 (Not found)</button>
+      </div>
+    </section>
+
+    <!-- Loading state -->
+    <div id="trackLoading" class="state-box hidden" role="status">
+      <span class="spinner dark" aria-hidden="true"></span>
+      <h4 data-i18n="track.loading">Checking ticket status...</h4>
+      <p>Please wait a moment.</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="trackError" class="state-box state-error hidden" role="alert">
+      <span class="state-icon" aria-hidden="true">⚠️</span>
+      <h4>Could not check ticket status</h4>
+      <p>Something went wrong while fetching this ticket. Please try again shortly.</p>
+      <button type="button" class="btn-outline btn-sm" data-reset-track>Try again</button>
+    </div>
+
+    <!-- Empty / Not Found state -->
+    <div id="trackNotFound" class="state-box hidden" role="status">
+      <span class="state-icon" aria-hidden="true">🔎</span>
+      <h4 data-i18n="track.notFoundTitle">No ticket found with this ID</h4>
+      <p data-i18n="track.notFoundMessage">We could not find a complaint with that Ticket ID. Please check the code and try again.</p>
+      <button type="button" class="btn-secondary btn-sm" data-reset-track data-i18n="track.searchAnother">Search another ticket</button>
+    </div>
+
+    <!-- Result Card (citizen name & phone are NEVER shown here) -->
+    <section class="card" id="trackResult" style="margin-top:14px">
+      <div class="ticket-head">
+        <div>
+          <small class="muted" data-i18n="report.ticketLabel">Ticket ID</small>
+          <div class="ticket-code" id="resTicketId">GP-7K4M2Q</div>
+        </div>
+        <span class="status-badge st-b-resolved" id="resStatusBadge">
+          <span class="st-dot st-resolved" aria-hidden="true"></span>Resolved
+        </span>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <small data-i18n="track.category">Category</small>
+          <b id="resCategory">Sanitation</b>
+        </div>
+        <div class="meta-item">
+          <small data-i18n="track.location">Location</small>
+          <b id="resLocation">Gajanur, Gajanur GP, Shivamogga</b>
+        </div>
+        <div class="meta-item">
+          <small data-i18n="track.submittedOn">Created Date</small>
+          <b id="resCreated">Dec 12, 2026</b>
+        </div>
+      </div>
+
+      <div class="ticket-photo-row">
+        <div class="thumb-box" aria-label="Problem photo thumbnail">
+          <div class="img-fill i-tree" id="resPhoto"></div>
+        </div>
+        <div style="flex:1;min-width:220px">
+          <strong style="font-size:13px;color:var(--g1)" data-i18n="track.description">Description</strong>
+          <p id="resDesc" style="margin-top:4px;font-size:14px;line-height:1.5">Garbage collection bin near the dairy booth was overflowing and causing foul smell along the school walkway.</p>
+          <p class="muted" style="margin-top:8px;font-size:12px">🔒 For privacy, citizen name and phone number are never shown publicly.</p>
+        </div>
+      </div>
+
+      <!-- Status info messages -->
+      <div id="awaitingNote" class="alert alert-purple hidden" role="note">
+        <span>⏳</span>
+        <span data-i18n="track.awaitingNote">The panchayat office has marked this work as fixed. A local volunteer will verify it on-site before it is closed.</span>
+      </div>
+      <div id="reopenedNote" class="alert alert-error hidden" role="note">
+        <span>↩️</span>
+        <span data-i18n="track.reopenedNote">A local volunteer reported that this issue is not yet fixed. It has been reopened for the panchayat office.</span>
+      </div>
+
+      <!-- Vertical Status Timeline -->
+      <div style="margin-top:18px">
+        <h3 data-i18n="track.timelineTitle">Status Timeline</h3>
+        <div class="timeline" id="resTimeline">
+          <div class="tl-item">
+            <span class="tl-dot st-submitted" aria-hidden="true"></span>
+            <div class="tl-title">Submitted <span class="tl-role">Citizen</span></div>
+            <div class="tl-time">Dec 12, 2026 · 09:15 AM</div>
+            <div class="tl-remark">Complaint registered with site photo.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot st-in_progress" aria-hidden="true"></span>
+            <div class="tl-title">In Progress <span class="tl-role">Admin</span></div>
+            <div class="tl-time">Dec 13, 2026 · 11:00 AM</div>
+            <div class="tl-remark">Sanitation crew assigned to clear the overflowing bin and disinfect the spot.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot st-awaiting_verification" aria-hidden="true"></span>
+            <div class="tl-title">Awaiting Verification <span class="tl-role">Admin</span></div>
+            <div class="tl-time">Dec 14, 2026 · 04:30 PM</div>
+            <div class="tl-remark">Work marked fixed by panchayat office. Sent for volunteer verification.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot st-resolved" aria-hidden="true"></span>
+            <div class="tl-title">Resolved <span class="tl-role">Volunteer</span></div>
+            <div class="tl-time">Dec 15, 2026 · 10:20 AM</div>
+            <div class="tl-remark">Verified on site: bin cleared, lid replaced, and surrounding area swept clean.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified by volunteer box (shown for Resolved) -->
+      <div class="verified-box" id="verifiedBox">
+        <h4>✅ <span data-i18n="track.verifiedBoxTitle">Verified by volunteer</span></h4>
+        <div class="verified-content">
+          <div class="thumb-box" aria-label="Verification site photo">
+            <div class="img-fill i-bldg" id="verPhoto"></div>
+          </div>
+          <div style="flex:1;min-width:220px;font-size:13px;line-height:1.5">
+            <p><strong data-i18n="track.verifiedRemark">Volunteer remark:</strong> <span id="verRemark">Verified on site: bin cleared, lid replaced, and surrounding area swept clean.</span></p>
+            <p class="muted" style="margin-top:6px"><strong data-i18n="track.verifiedAt">Verified on:</strong> <span id="verDate">Dec 15, 2026 · 10:20 AM</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <button type="button" class="btn-secondary" data-reset-track data-i18n="track.searchAnother">Search another ticket</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="f"><img class="fl" src="img/panchayati-raj.png" alt=""><span>Panchayati Raj<br>Ministry of Panchayati Raj</span></div>
+    <div class="f"><b>🖥️</b><span><strong>eGramSwaraj</strong><br>Simplified Work Based<br>Accounting Application</span></div>
+    <div class="f"><b>75</b><span>Azadi Ka<br>Amrit Mahotsav</span></div>
+    <div class="tag">Empowering Villages...<br>Building a Developed India</div>
+    <div class="legal">
+      <span>Contact Us &nbsp;|&nbsp; Privacy Policy &nbsp;|&nbsp; Terms of Use</span>
+      <span>© 2025 Gram Panchayat. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+</div>
+<script src="js/ui.js"></script>
+<script src="js/track.js"></script>
+</body>
+</html>

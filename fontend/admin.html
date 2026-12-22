@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel — Gram Panchayat Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <img class="logo-gov" src="img/india-ministry.png" alt="Ministry of Panchayati Raj, Government of India">
+    <div class="sep"></div>
+    <img class="logo-ka" src="img/karnataka-rdpr.png" alt="Rural Development and Panchayat Raj Department, Government of Karnataka">
+    <div class="sep"></div>
+    <div class="brand">
+      <img class="mark" src="img/sashakt-panchayat.png" alt="Sashakt Panchayat Satat Vikas">
+      <div>
+        <h1 data-i18n="app.brandTitle">Gram Panchayat</h1>
+        <p data-i18n="app.brandTagline">Digital Governance for a Developed Village</p>
+      </div>
+    </div>
+    <div class="right">
+      <img class="lg" src="img/digital-india.png" alt="Digital India, Power To Empower">
+      <div class="sep"></div>
+      <img class="lg" src="img/swachh-bharat.png" alt="Swachh Bharat">
+      <div class="lang-wrap">
+        <button type="button" class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">English ⌄</button>
+        <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Languages">
+          <li><button type="button" role="option" data-lang="en" aria-selected="true">English</button></li>
+          <li><button type="button" role="option" data-lang="kn" aria-selected="false">ಕನ್ನಡ</button></li>
+          <li><button type="button" role="option" data-lang="hi" aria-selected="false">हिन्दी</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- No navbar link active; shows Admin and Logout -->
+  <nav aria-label="Main navigation">
+    <a href="index.html" data-i18n="nav.home">🏠 Home</a>
+    <a href="report.html" data-i18n="nav.report">⚠️ Report a Problem</a>
+    <a href="track.html" data-i18n="nav.track">🔍 Track Ticket</a>
+    <a href="news.html" data-i18n="nav.news">📰 News &amp; Discovery</a>
+    <a href="stories.html" data-i18n="nav.stories">🏆 Success Stories</a>
+    <a href="map.html" data-i18n="nav.map">📍 Map</a>
+    <span class="nav-user" data-i18n="nav.admin">👤 Admin</span>
+    <a class="nav-logout" href="login.html" data-i18n="nav.logout">Logout</a>
+  </nav>
+
+  <!-- Slim inner page banner (no ticker on admin.html) -->
+  <section class="page-banner">
+    <div class="breadcrumb">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <span aria-hidden="true">/</span>
+      <span data-i18n="admin.title">Admin Panel</span>
+    </div>
+    <h2 data-i18n="admin.title">Panchayat Office Panel</h2>
+    <p>Manage complaints, local news, success stories, and village volunteers.</p>
+  </section>
+
+  <main class="page-body">
+
+    <!-- Main Admin Tab Bar -->
+    <div class="tab-bar" id="adminMainTabs" role="tablist" aria-label="Admin sections" style="margin-bottom:16px">
+      <button type="button" class="tab-btn on" role="tab" aria-selected="true" data-tab="tickets" data-i18n="admin.tabTickets">📋 Tickets</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="news" data-i18n="admin.tabNews">📰 News</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="stories" data-i18n="admin.tabStories">🏆 Stories</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="volunteers" data-i18n="admin.tabVolunteers">🤝 Volunteers</button>
+    </div>
+
+    <!-- ===================== S9: TICKETS TAB ===================== -->
+    <section id="panelTickets" role="tabpanel">
+      <div class="admin-counts">
+        <div class="count-card"><div class="cc-top"><span class="st-dot st-submitted"></span>Pending</div><b data-stat="submitted">12</b></div>
+        <div class="count-card"><div class="cc-top"><span class="st-dot st-in_progress"></span>In Progress</div><b data-stat="in_progress">14</b></div>
+        <div class="count-card"><div class="cc-top"><span class="st-dot st-awaiting_verification"></span>Awaiting Verif.</div><b data-stat="awaiting_verification">10</b></div>
+        <div class="count-card"><div class="cc-top"><span class="st-dot st-resolved"></span>Resolved</div><b data-stat="resolved">78</b></div>
+        <div class="count-card"><div class="cc-top"><span class="st-dot st-reopened"></span>Reopened</div><b data-stat="reopened">6</b></div>
+        <div class="count-card cc-overdue"><div class="cc-top">⚠️ Overdue verif.</div><b data-stat="overdue">1</b></div>
+      </div>
+
+      <section class="card">
+        <div class="admin-filters">
+          <div class="field">
+            <label for="filterTaluk">Taluk</label>
+            <select id="filterTaluk">
+              <option value="">All Taluks</option>
+              <option>Shivamogga</option>
+              <option>Bhadravathi</option>
+              <option>Thirthahalli</option>
+              <option>Sorab</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterVillage">Village</label>
+            <select id="filterVillage">
+              <option value="">All Villages</option>
+              <option>Gajanur</option>
+              <option>Holehonnur</option>
+              <option>Agumbe</option>
+              <option>Anavatti</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterCategory">Category</label>
+            <select id="filterCategory">
+              <option value="">All Categories</option>
+              <option>Water</option>
+              <option>Roads</option>
+              <option>Electricity</option>
+              <option>Sanitation</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterStatus">Status</label>
+            <select id="filterStatus">
+              <option value="">All Statuses</option>
+              <option value="submitted">Submitted</option>
+              <option value="in_progress">In Progress</option>
+              <option value="awaiting_verification">Awaiting Verification</option>
+              <option value="resolved">Resolved</option>
+              <option value="reopened">Reopened</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterSearch">Ticket ID</label>
+            <input type="search" id="filterSearch" placeholder="e.g. GP-DM0007">
+          </div>
+          <button type="button" class="btn-outline" id="resetTicketFilters" data-i18n="admin.clearFilters">Reset</button>
+        </div>
+
+        <div id="ticketsLoading" class="state-box hidden" role="status"><span class="spinner dark"></span><h4>Loading tickets...</h4></div>
+        <div id="ticketsError" class="state-box state-error hidden" role="alert"><span class="state-icon">⚠️</span><h4>Could not load tickets</h4></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Category</th>
+                <th>Village</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Flags</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsTableBody">
+              <tr data-id="GP-DM0001" data-taluk="Shivamogga" data-village="Gajanur" data-category="Water" data-status="submitted">
+                <td data-label="Ticket ID"><span class="ticket-mono">GP-DM0001</span></td>
+                <td data-label="Category">Water</td>
+                <td data-label="Village">Gajanur</td>
+                <td data-label="Status"><span class="status-badge st-b-submitted"><span class="st-dot st-submitted"></span>Submitted</span></td>
+                <td data-label="Created">Dec 18, 2026</td>
+                <td data-label="Flags">—</td>
+                <td data-label="Action"><button type="button" class="btn-primary btn-sm" data-view-ticket="GP-DM0001">View</button></td>
+              </tr>
+              <tr data-id="GP-DM0004" data-taluk="Bhadravathi" data-village="Holehonnur" data-category="Electricity" data-status="in_progress">
+                <td data-label="Ticket ID"><span class="ticket-mono">GP-DM0004</span></td>
+                <td data-label="Category">Electricity</td>
+                <td data-label="Village">Holehonnur</td>
+                <td data-label="Status"><span class="status-badge st-b-in_progress"><span class="st-dot st-in_progress"></span>In Progress</span></td>
+                <td data-label="Created">Dec 16, 2026</td>
+                <td data-label="Flags">—</td>
+                <td data-label="Action"><button type="button" class="btn-primary btn-sm" data-view-ticket="GP-DM0004">View</button></td>
+              </tr>
+              <tr data-id="GP-DM0007" data-taluk="Thirthahalli" data-village="Agumbe" data-category="Roads" data-status="awaiting_verification">
+                <td data-label="Ticket ID"><span class="ticket-mono">GP-DM0007</span></td>
+                <td data-label="Category">Roads</td>
+                <td data-label="Village">Agumbe</td>
+                <td data-label="Status"><span class="status-badge st-b-awaiting_verification"><span class="st-dot st-awaiting_verification"></span>Awaiting Verification</span></td>
+                <td data-label="Created">Dec 07, 2026</td>
+                <td data-label="Flags"><span class="flag-badge flag-overdue">Overdue verification</span></td>
+                <td data-label="Action"><button type="button" class="btn-primary btn-sm" data-view-ticket="GP-DM0007">View</button></td>
+              </tr>
+              <tr data-id="GP-DM0008" data-taluk="Shivamogga" data-village="Gajanur" data-category="Sanitation" data-status="resolved">
+                <td data-label="Ticket ID"><span class="ticket-mono">GP-DM0008</span></td>
+                <td data-label="Category">Sanitation</td>
+                <td data-label="Village">Gajanur</td>
+                <td data-label="Status"><span class="status-badge st-b-resolved"><span class="st-dot st-resolved"></span>Resolved</span></td>
+                <td data-label="Created">Dec 11, 2026</td>
+                <td data-label="Flags">—</td>
+                <td data-label="Action"><button type="button" class="btn-primary btn-sm" data-view-ticket="GP-DM0008">View</button></td>
+              </tr>
+              <tr data-id="GP-DM0011" data-taluk="Shivamogga" data-village="Gajanur" data-category="Roads" data-status="reopened">
+                <td data-label="Ticket ID"><span class="ticket-mono">GP-DM0011</span></td>
+                <td data-label="Category">Roads</td>
+                <td data-label="Village">Gajanur</td>
+                <td data-label="Status"><span class="status-badge st-b-reopened"><span class="st-dot st-reopened"></span>Reopened</span></td>
+                <td data-label="Created">Dec 13, 2026</td>
+                <td data-label="Flags"><span class="flag-badge flag-reopen">Reopened ×1</span></td>
+                <td data-label="Action"><button type="button" class="btn-primary btn-sm" data-view-ticket="GP-DM0011">View</button></td>
+              </tr>
+              <tr data-id="GP-DM0005" data-taluk="Sorab" data-village="Anavatti" data-category="Sanitation" data-status="in_progress">
+                <td data-label="Ticket ID"><span class="ticket-mono">GP-DM0005</span></td>
+                <td data-label="Category">Sanitation</td>
+                <td data-label="Village">Anavatti</td>
+                <td data-label="Status"><span class="status-badge st-b-in_progress"><span class="st-dot st-in_progress"></span>In Progress</span></td>
+                <td data-label="Created">Dec 15, 2026</td>
+                <td data-label="Flags">—</td>
+                <td data-label="Action"><button type="button" class="btn-primary btn-sm" data-view-ticket="GP-DM0005">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="ticketsEmpty" class="state-box hidden" role="status">
+          <span class="state-icon">📭</span>
+          <h4 data-i18n="admin.noTickets">No complaints match your filters.</h4>
+        </div>
+
+        <div class="pagination">
+          <span>Showing 1–6 of 120 complaints (demo page)</span>
+          <div class="pagination-btns">
+            <button type="button" class="btn-ghost btn-sm" disabled data-i18n="admin.prevPage">Previous</button>
+            <span style="font-weight:700;color:var(--tx)">Page 1 of 20</span>
+            <button type="button" class="btn-ghost btn-sm" data-i18n="admin.nextPage">Next</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================== S11: NEWS TAB ===================== -->
+    <section id="panelNews" class="hidden" role="tabpanel">
+      <section class="card">
+        <div class="section-head">
+          <h3>📰 Manage News &amp; Announcements</h3>
+          <button type="button" class="btn-primary" id="addNewsBtn" data-i18n="newsMgmt.addTitle">+ Add News</button>
+        </div>
+
+        <div class="card admin-form-card hidden" id="newsFormCard">
+          <h4 id="newsFormTitle" style="margin-bottom:12px;color:var(--g1)">Add News</h4>
+          <form id="newsAdminForm">
+            <div class="field">
+              <label for="newsFormTitleInput">Title<span class="req">*</span></label>
+              <input type="text" id="newsFormTitleInput" required placeholder="Enter headline">
+            </div>
+            <div class="field">
+              <label for="newsFormContent">Content<span class="req">*</span></label>
+              <textarea id="newsFormContent" required placeholder="Write the full announcement..."></textarea>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="newsFormLevel">Level<span class="req">*</span></label>
+                <select id="newsFormLevel" required>
+                  <option value="district">District</option>
+                  <option value="taluk">Taluk</option>
+                  <option value="gram">Gram Panchayat</option>
+                  <option value="village">Village</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="newsFormPlace">Place Selector</label>
+                <select id="newsFormPlace">
+                  <option>Shivamogga District</option>
+                  <option>Shivamogga Taluk</option>
+                  <option>Gajanur GP</option>
+                  <option>Gajanur Village</option>
+                  <option>Thirthahalli Taluk</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="submit" class="btn-primary" data-i18n="newsMgmt.saveBtn">Save</button>
+              <button type="button" class="btn-outline" id="cancelNewsBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-item-list" id="adminNewsList">
+          <div class="admin-list-row">
+            <div class="admin-list-info">
+              <h4>Shivamogga District Swachhata Drive This Sunday</h4>
+              <div class="admin-list-meta"><span class="badge-level lv-district">District</span><span>Shivamogga District</span><span>Dec 18, 2026</span></div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn-outline btn-sm" data-edit-news>Edit</button>
+              <button type="button" class="btn-danger btn-sm" data-delete-item="Delete this news item permanently?">Delete</button>
+            </div>
+          </div>
+          <div class="admin-list-row">
+            <div class="admin-list-info">
+              <h4>Gajanur GP Solar Streetlight Maintenance Schedule</h4>
+              <div class="admin-list-meta"><span class="badge-level lv-gram">Gram</span><span>Gajanur GP</span><span>Dec 16, 2026</span></div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn-outline btn-sm" data-edit-news>Edit</button>
+              <button type="button" class="btn-danger btn-sm" data-delete-item="Delete this news item permanently?">Delete</button>
+            </div>
+          </div>
+          <div class="admin-list-row">
+            <div class="admin-list-info">
+              <h4>Overhead Water Tank Cleaning Notice — Gajanur</h4>
+              <div class="admin-list-meta"><span class="badge-level lv-village">Village</span><span>Gajanur Village</span><span>Dec 19, 2026</span></div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn-outline btn-sm" data-edit-news>Edit</button>
+              <button type="button" class="btn-danger btn-sm" data-delete-item="Delete this news item permanently?">Delete</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================== S12: STORIES TAB ===================== -->
+    <section id="panelStories" class="hidden" role="tabpanel">
+      <section class="card">
+        <div class="section-head">
+          <h3>🏆 Manage Success Stories &amp; Achievements</h3>
+          <button type="button" class="btn-primary" id="addStoryBtn" data-i18n="storiesMgmt.addTitle">+ Add Story / Achievement</button>
+        </div>
+
+        <div class="card admin-form-card hidden" id="storyFormCard">
+          <h4 id="storyFormTitle" style="margin-bottom:12px;color:var(--g1)">Add Story / Achievement</h4>
+          <form id="storyAdminForm">
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="storyTypeInput">Type<span class="req">*</span></label>
+                <select id="storyTypeInput" required>
+                  <option value="story">Success Story</option>
+                  <option value="achievement">Achievement</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="storyDateInput">Date<span class="req">*</span></label>
+                <input type="date" id="storyDateInput" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="storyFormTitleInput">Title<span class="req">*</span></label>
+              <input type="text" id="storyFormTitleInput" required placeholder="Enter title">
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="storyPersonInput">Person Name<span class="req">*</span></label>
+                <input type="text" id="storyPersonInput" required placeholder="Person or group">
+              </div>
+              <div class="field">
+                <label for="storyVillageInput">Village<span class="req">*</span></label>
+                <select id="storyVillageInput" required>
+                  <option>Gajanur</option><option>Holehonnur</option><option>Agumbe</option><option>Anandapuram</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="storySchemeInput">Scheme (optional)</label>
+                <input type="text" id="storySchemeInput" placeholder="e.g. Jal Jeevan Mission">
+              </div>
+            </div>
+            <div class="field">
+              <label for="storyDescInput">Description<span class="req">*</span></label>
+              <textarea id="storyDescInput" required placeholder="Share the story or milestone..."></textarea>
+            </div>
+            <div class="field">
+              <label for="storyPhotoInput">Upload Photo (JPG or PNG, max 5 MB)</label>
+              <input type="file" id="storyPhotoInput" accept="image/jpeg,image/png">
+            </div>
+            <label class="checkbox-row" style="margin-bottom:12px">
+              <input type="checkbox" id="storyFeatureInput">
+              <span data-i18n="storiesMgmt.featureLabel">Feature on top</span>
+            </label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="submit" class="btn-primary" data-i18n="storiesMgmt.saveBtn">Save</button>
+              <button type="button" class="btn-outline" id="cancelStoryBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-item-list" id="adminStoriesList">
+          <div class="admin-list-row">
+            <div class="admin-list-info">
+              <h4>Solar-Powered Drip Irrigation Doubles Farm Yield</h4>
+              <div class="admin-list-meta"><span class="ticker-badge badge-story">Story</span><span class="scheme-tag">Featured</span><span>Manjunath Gowda · Gajanur</span><span>Dec 10, 2026</span></div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn-outline btn-sm" data-edit-story>Edit</button>
+              <button type="button" class="btn-danger btn-sm" data-delete-story="Solar-Powered Drip Irrigation Doubles Farm Yield">Delete</button>
+            </div>
+          </div>
+          <div class="admin-list-row">
+            <div class="admin-list-info">
+              <h4>100% Household Tap Water Coverage Achieved</h4>
+              <div class="admin-list-meta"><span class="ticker-badge badge-achievement">Achievement</span><span>Gajanur GP Team · Gajanur</span><span>Dec 05, 2026</span></div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn-outline btn-sm" data-edit-story>Edit</button>
+              <button type="button" class="btn-danger btn-sm" data-delete-story="100% Household Tap Water Coverage Achieved">Delete</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================== S13: VOLUNTEERS TAB ===================== -->
+    <section id="panelVolunteers" class="hidden" role="tabpanel">
+      <section class="card">
+        <div class="section-head">
+          <h3>🤝 Manage Volunteers</h3>
+          <button type="button" class="btn-primary" id="addVolunteerBtn" data-i18n="volMgmt.addTitle">+ Add Volunteer</button>
+        </div>
+
+        <div class="card admin-form-card hidden" id="volunteerFormCard">
+          <h4 id="volunteerFormTitle" style="margin-bottom:12px;color:var(--g1)">Add Volunteer</h4>
+          <form id="volunteerAdminForm">
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="volNameInput">Name<span class="req">*</span></label>
+                <input type="text" id="volNameInput" required placeholder="Volunteer full name">
+              </div>
+              <div class="field">
+                <label for="volPhoneInput">Phone<span class="req">*</span></label>
+                <input type="tel" id="volPhoneInput" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="10-digit mobile number">
+              </div>
+              <div class="field">
+                <label for="volVillageInput">Village<span class="req">*</span></label>
+                <select id="volVillageInput" required>
+                  <option>Gajanur</option><option>Holehonnur</option><option>Agumbe</option><option>Anavatti</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="volPinInput">PIN (4 to 6 digits)<span class="req">*</span></label>
+                <input type="password" id="volPinInput" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" required placeholder="4 to 6 digits">
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="submit" class="btn-primary" data-i18n="volMgmt.saveBtn">Save Volunteer</button>
+              <button type="button" class="btn-outline" id="cancelVolunteerBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-wrap" style="margin-top:14px">
+          <table class="data-table">
+            <thead>
+              <tr><th>Name</th><th>Phone</th><th>Village</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="volunteersTableBody">
+              <tr>
+                <td data-label="Name">Kavitha Nair</td>
+                <td data-label="Phone">9988776655</td>
+                <td data-label="Village">Gajanur</td>
+                <td data-label="Status"><span class="status-badge st-b-resolved">Active</span></td>
+                <td data-label="Actions">
+                  <div class="row-actions">
+                    <button type="button" class="btn-outline btn-sm" data-edit-vol>Edit</button>
+                    <button type="button" class="btn-secondary btn-sm" data-reset-pin="Kavitha Nair">Reset PIN</button>
+                    <button type="button" class="btn-ghost btn-sm" data-toggle-vol>Deactivate</button>
+                    <button type="button" class="btn-danger btn-sm" data-delete-vol="Kavitha Nair">Delete</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Name">Suresh Gowda</td>
+                <td data-label="Phone">9000000102</td>
+                <td data-label="Village">Holehonnur</td>
+                <td data-label="Status"><span class="status-badge st-b-resolved">Active</span></td>
+                <td data-label="Actions">
+                  <div class="row-actions">
+                    <button type="button" class="btn-outline btn-sm" data-edit-vol>Edit</button>
+                    <button type="button" class="btn-secondary btn-sm" data-reset-pin="Suresh Gowda">Reset PIN</button>
+                    <button type="button" class="btn-ghost btn-sm" data-toggle-vol>Deactivate</button>
+                    <button type="button" class="btn-danger btn-sm" data-delete-vol="Suresh Gowda">Delete</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Name">Meena Hegde</td>
+                <td data-label="Phone">9000000103</td>
+                <td data-label="Village">Agumbe</td>
+                <td data-label="Status"><span class="status-badge st-b-submitted">Inactive</span></td>
+                <td data-label="Actions">
+                  <div class="row-actions">
+                    <button type="button" class="btn-outline btn-sm" data-edit-vol>Edit</button>
+                    <button type="button" class="btn-secondary btn-sm" data-reset-pin="Meena Hegde">Reset PIN</button>
+                    <button type="button" class="btn-ghost btn-sm" data-toggle-vol>Activate</button>
+                    <button type="button" class="btn-danger btn-sm" data-delete-vol="Meena Hegde">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- S10: Ticket Detail Drawer (NEVER contains a Resolve button) -->
+  <div class="drawer-backdrop hidden" id="ticketDrawer" role="dialog" aria-modal="true" aria-labelledby="drTicketId">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <div>
+          <small style="opacity:.85;display:block;font-size:11px">Ticket Details</small>
+          <h3 id="drTicketId">GP-DM0001</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="ticketDrawer" aria-label="Close drawer">×</button>
+      </div>
+      <div class="drawer-body">
+        <div style="margin-bottom:12px">
+          <span class="status-badge st-b-submitted" id="drStatus"><span class="st-dot st-submitted"></span>Submitted</span>
+        </div>
+        <div class="drawer-meta">
+          <div class="meta-item"><small>Citizen Name</small><b id="drCitizen">Arun Kumar</b></div>
+          <div class="meta-item"><small>Citizen Phone</small><b id="drPhone">9845011201</b></div>
+          <div class="meta-item"><small>Category</small><b id="drCategory">Water</b></div>
+          <div class="meta-item"><small>Location</small><b id="drLocation">Gajanur, Shivamogga</b></div>
+        </div>
+        <strong style="font-size:13px;color:var(--g1)">Description</strong>
+        <p id="drDesc" style="font-size:13px;line-height:1.5;margin-top:4px"></p>
+        <div class="drawer-photo"><div class="img-fill i-tap" id="drPhoto"></div></div>
+        <h4 style="font-size:14px;margin:14px 0 6px;color:var(--g1)">Timeline</h4>
+        <div class="timeline" id="drTimeline"></div>
+      </div>
+      <div class="drawer-foot">
+        <div class="field" style="margin-bottom:10px">
+          <label for="drRemark">Remark (optional)</label>
+          <input type="text" id="drRemark" placeholder="Add an office note before updating status...">
+        </div>
+        <div id="drStatusNote" class="hidden"></div>
+        <button type="button" class="btn-primary btn-block" id="drActionBtn">Start Work (In Progress)</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-backdrop hidden" id="confirmDeleteModal" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteTitle">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3 id="confirmDeleteTitle">Confirm Delete</h3>
+        <button type="button" class="modal-close" data-close-modal="confirmDeleteModal" aria-label="Close modal">×</button>
+      </div>
+      <p id="confirmDeleteMsg" style="font-size:14px;line-height:1.5">This action cannot be undone.</p>
+      <div class="modal-foot">
+        <button type="button" class="btn-outline" data-close-modal="confirmDeleteModal">Cancel</button>
+        <button type="button" class="btn-danger" id="confirmDeleteBtn">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f"><img class="fl" src="img/panchayati-raj.png" alt=""><span>Panchayati Raj<br>Ministry of Panchayati Raj</span></div>
+    <div class="f"><b>🖥️</b><span><strong>eGramSwaraj</strong><br>Simplified Work Based<br>Accounting Application</span></div>
+    <div class="f"><b>75</b><span>Azadi Ka<br>Amrit Mahotsav</span></div>
+    <div class="tag">Empowering Villages...<br>Building a Developed India</div>
+    <div class="legal">
+      <span>Contact Us &nbsp;|&nbsp; Privacy Policy &nbsp;|&nbsp; Terms of Use</span>
+      <span>© 2025 Gram Panchayat. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+</div>
+<script src="js/ui.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
